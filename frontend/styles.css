@@ -234,6 +234,56 @@ button {
   border-color: #f1c4c4;
 }
 
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-item {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: #31413d;
+  min-width: 160px;
+  flex: 1;
+}
+
+.filter-item span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.filter-item input,
+.filter-item select {
+  min-height: 36px;
+  padding: 7px 10px;
+}
+
+.filter-clear {
+  color: var(--accent-dark);
+  background: #edf8f6;
+  border-color: #b7d5cf;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+
+.filter-hint {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: #eaf5f3;
+  border: 1px solid #b7d5cf;
+  border-radius: 6px;
+  color: var(--accent-dark);
+  font-size: 13px;
+}
+
 .segmented {
   display: flex;
   background: var(--surface-2);
@@ -436,5 +486,13 @@ td {
 
   .dashboard strong {
     font-size: 24px;
+  }
+
+  .filter-item {
+    min-width: 100%;
+  }
+
+  .filter-clear {
+    width: 100%;
   }
 }

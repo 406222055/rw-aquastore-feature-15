@@ -13,10 +13,10 @@
       "unitCost": 1.2,
       "salePrice": 4,
       "tankNo": "A-03",
-      "status": "quarantine",
+      "status": "released",
       "notes": "入缸后先停食观察。",
       "createdAt": "2026-06-14T12:00:00.000Z",
-      "updatedAt": "2026-06-14T12:00:00.000Z"
+      "updatedAt": "2026-06-15T00:59:00.434Z"
     },
     {
       "id": "BAT-20260612-001",

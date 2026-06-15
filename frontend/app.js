@@ -11,7 +11,11 @@ const state = {
   checks: [],
   sales: [],
   selectedBatchId: "",
-  filter: ""
+  filter: "",
+  searchName: "",
+  filterType: "",
+  filterDateStart: "",
+  filterDateEnd: ""
 };
 
 const statusText = {
@@ -74,7 +78,27 @@ function fillDashboard(data) {
 
 function renderBatches() {
   const tbody = $("#batchTable");
-  const batches = state.filter ? state.batches.filter((batch) => batch.status === state.filter) : state.batches;
+  let batches = state.batches;
+
+  if (state.filter) {
+    batches = batches.filter((batch) => batch.status === state.filter);
+  }
+  if (state.searchName) {
+    const keyword = state.searchName.trim().toLowerCase();
+    batches = batches.filter((batch) => batch.name.toLowerCase().includes(keyword));
+  }
+  if (state.filterType) {
+    batches = batches.filter((batch) => batch.type === state.filterType);
+  }
+  if (state.filterDateStart) {
+    batches = batches.filter((batch) => batch.arrivalDate >= state.filterDateStart);
+  }
+  if (state.filterDateEnd) {
+    batches = batches.filter((batch) => batch.arrivalDate <= state.filterDateEnd);
+  }
+
+  updateFilterHint(batches.length);
+
   if (!batches.length) {
     tbody.innerHTML = `<tr><td colspan="8" class="empty">暂无批次</td></tr>`;
     return;
@@ -110,6 +134,27 @@ function renderBatches() {
       `
     )
     .join("");
+}
+
+function updateFilterHint(resultCount) {
+  const hint = $("#filterHint");
+  const activeFilters = [];
+  if (state.filter) activeFilters.push(`状态：${statusText[state.filter]}`);
+  if (state.searchName.trim()) activeFilters.push(`名称含"${state.searchName.trim()}"`);
+  if (state.filterType) activeFilters.push(`类型：${typeText[state.filterType] || state.filterType}`);
+  if (state.filterDateStart || state.filterDateEnd) {
+    const start = state.filterDateStart || "不限";
+    const end = state.filterDateEnd || "不限";
+    activeFilters.push(`到店日期：${start} 至 ${end}`);
+  }
+
+  if (activeFilters.length) {
+    hint.hidden = false;
+    hint.textContent = `当前筛选：${activeFilters.join(" ， ")}，共 ${resultCount} 条结果`;
+  } else {
+    hint.hidden = true;
+    hint.textContent = "";
+  }
 }
 
 function renderSaleOptions() {
@@ -307,6 +352,41 @@ function bindEvents() {
       state.filter = button.dataset.filter;
       renderBatches();
     });
+  });
+
+  $("#filterName").addEventListener("input", (event) => {
+    state.searchName = event.target.value;
+    renderBatches();
+  });
+
+  $("#filterType").addEventListener("change", (event) => {
+    state.filterType = event.target.value;
+    renderBatches();
+  });
+
+  $("#filterDateStart").addEventListener("change", (event) => {
+    state.filterDateStart = event.target.value;
+    renderBatches();
+  });
+
+  $("#filterDateEnd").addEventListener("change", (event) => {
+    state.filterDateEnd = event.target.value;
+    renderBatches();
+  });
+
+  $("#filterClear").addEventListener("click", () => {
+    state.searchName = "";
+    state.filterType = "";
+    state.filterDateStart = "";
+    state.filterDateEnd = "";
+    state.filter = "";
+    $("#filterName").value = "";
+    $("#filterType").value = "";
+    $("#filterDateStart").value = "";
+    $("#filterDateEnd").value = "";
+    document.querySelectorAll(".segmented button").forEach((item) => item.classList.remove("active"));
+    document.querySelector(".segmented button[data-filter='']").classList.add("active");
+    renderBatches();
   });
 }
 
